@@ -2,6 +2,8 @@
 
 ## HW3-1: Naive DQN and Experience Replay
 
+In this project, the command-line option `--agent dqn` means **Naive DQN / Basic DQN**. It is the baseline implementation for HW3-1, not Double DQN, Dueling DQN, or Rainbow DQN.
+
 The GridWorld state is represented as four one-hot layers: player, goal, pit, and wall. A DQN maps this state vector to four Q-values, one for each action: up, down, left, and right. During training, the agent uses epsilon-greedy exploration. With probability epsilon it chooses a random action; otherwise it chooses the action with the highest predicted Q-value.
 
 The Bellman target is:

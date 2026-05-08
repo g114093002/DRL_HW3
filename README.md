@@ -1,6 +1,10 @@
 # Deep Reinforcement Learning HW3: DQN and Variants
 
-This repository is my Homework 3 implementation for **DQN and its variants**. The project is based on the GridWorld/DQN example from *Deep Reinforcement Learning in Action* and extends it into a reusable Python project with experiment scripts, model variants, reports, and a Streamlit dashboard.
+This repository is my Homework 3 implementation for **Naive DQN and DQN variants**. The project is based on the GridWorld/DQN example from *Deep Reinforcement Learning in Action* and extends it into a reusable Python project with experiment scripts, model variants, reports, and a Streamlit dashboard.
+
+Important naming note:
+
+In this project, `--agent dqn` means **Naive DQN / Basic DQN**. It is the baseline DQN used for HW3-1. The enhanced variants are selected separately with `--agent double`, `--agent dueling`, and `--agent rainbow`.
 
 Reference repository:
 
@@ -18,7 +22,7 @@ Goal: run and understand the basic DQN implementation in an easy deterministic e
 
 Implemented:
 
-- Basic DQN
+- Naive DQN / Basic DQN baseline
 - Epsilon-greedy exploration
 - Experience Replay Buffer
 - Target network
@@ -123,7 +127,7 @@ DRL_HW3/
 | File | Description |
 |---|---|
 | `src/gridworld.py` | GridWorld environment adapted from DRL in Action. Supports `static`, `player`, and `random` modes. |
-| `src/dqn_agents.py` | DQN networks, replay buffers, Double DQN, Dueling DQN, Rainbow-style DQN, and training loop. |
+| `src/dqn_agents.py` | Naive DQN baseline, replay buffers, Double DQN, Dueling DQN, Rainbow-style DQN, and training loop. |
 | `src/lightning_dqn.py` | PyTorch Lightning version of the basic DQN model for HW3-3. |
 | `train.py` | Command-line training entry point. |
 | `streamlit_app.py` | Streamlit dashboard for running and comparing experiments. |
@@ -209,7 +213,9 @@ The action space has four discrete actions:
 
 ### 1. Naive DQN
 
-The basic DQN approximates the action-value function:
+In this repository, the CLI name `dqn` refers to **Naive DQN / Basic DQN**. This is the baseline model for HW3-1 and the comparison point for Double DQN, Dueling DQN, and Rainbow-style DQN.
+
+The Naive DQN approximates the action-value function:
 
 ```text
 Q(s, a)
@@ -279,7 +285,7 @@ Distributional Q-learning predicts a probability distribution over possible retu
 
 ## How to Train
 
-### HW3-1: Static Mode DQN
+### HW3-1: Static Mode Naive DQN
 
 ```powershell
 python train.py --agent dqn --mode static --episodes 300
@@ -319,7 +325,7 @@ Available options include:
 
 | Option | Meaning | Default |
 |---|---|---|
-| `--agent` | Agent type: `dqn`, `double`, `dueling`, `rainbow` | `dqn` |
+| `--agent` | Agent type. `dqn` means Naive DQN / Basic DQN; `double`, `dueling`, and `rainbow` are enhanced variants. | `dqn` |
 | `--mode` | Environment mode: `static`, `player`, `random` | `static` |
 | `--episodes` | Number of training episodes | `300` |
 | `--max-steps` | Max steps per episode | `40` |
@@ -398,7 +404,7 @@ For a formal report, longer runs are recommended:
 
 | Homework Part | Recommended Run |
 |---|---|
-| HW3-1 | `dqn / static / 300 episodes` |
+| HW3-1 | `dqn / static / 300 episodes` where `dqn` means Naive DQN |
 | HW3-2 | `double / player / 500 episodes` |
 | HW3-2 | `dueling / player / 500 episodes` |
 | HW3-3 | `dqn / random / 800 episodes` |

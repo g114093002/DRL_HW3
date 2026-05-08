@@ -72,6 +72,13 @@ class PrioritizedReplayBuffer:
 
 
 class QNetwork(nn.Module):
+    """Naive/Basic DQN network.
+
+    This is the baseline model used when `TrainConfig.agent == "dqn"`.
+    Double DQN reuses this architecture but changes the target calculation.
+    Dueling DQN and Rainbow use separate network classes.
+    """
+
     def __init__(self, state_dim: int, action_dim: int, hidden_dim: int = 128):
         super().__init__()
         self.net = nn.Sequential(
@@ -166,6 +173,8 @@ def make_network(agent: str, state_dim: int, action_dim: int, hidden_dim: int) -
         return DuelingQNetwork(state_dim, action_dim, hidden_dim)
     if agent == "rainbow":
         return RainbowNetwork(state_dim, action_dim, hidden_dim)
+    # `dqn` is the Naive/Basic DQN baseline. `double` intentionally uses the
+    # same network and improves only the target action selection/evaluation.
     return QNetwork(state_dim, action_dim, hidden_dim)
 
 

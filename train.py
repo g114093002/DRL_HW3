@@ -6,8 +6,15 @@ from src.dqn_agents import TrainConfig, train
 
 
 def parse_args() -> TrainConfig:
-    parser = argparse.ArgumentParser(description="Train DQN variants on DRL in Action Gridworld.")
-    parser.add_argument("--agent", choices=["dqn", "double", "dueling", "rainbow"], default="dqn")
+    parser = argparse.ArgumentParser(
+        description="Train Naive DQN and enhanced DQN variants on DRL in Action Gridworld."
+    )
+    parser.add_argument(
+        "--agent",
+        choices=["dqn", "double", "dueling", "rainbow"],
+        default="dqn",
+        help="'dqn' is the Naive/Basic DQN baseline; other choices are enhanced variants.",
+    )
     parser.add_argument("--mode", choices=["static", "player", "random"], default="static")
     parser.add_argument("--episodes", type=int, default=300)
     parser.add_argument("--max-steps", type=int, default=40)

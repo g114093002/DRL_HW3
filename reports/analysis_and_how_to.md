@@ -6,7 +6,7 @@
 
 GridWorld 有三種模式：
 
-- `static`：玩家、終點、洞、牆的位置固定，適合 HW3-1 的 naive DQN。
+- `static`：玩家、終點、洞、牆的位置固定，適合 HW3-1 的 Naive DQN。此專案中 `--agent dqn` 明確代表 Naive DQN / Basic DQN baseline。
 - `player`：只有玩家起點隨機，適合比較 Double DQN 和 Dueling DQN。
 - `random`：所有物件都隨機，泛化難度最高，適合 HW3-3 和 Rainbow DQN 加分題。
 
